@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>오늘의 행운 번호 | 로또 6/45</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #202820;
+            --muted: #788078;
+            --green: #245c3b;
+            --green-dark: #19462c;
+            --paper: #f6f7f2;
+            --white: #fff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 50% 0%, #e8eee1 0%, transparent 52%),
+                var(--paper);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+        }
+
+        button { font: inherit; }
+
+        .page {
+            width: min(100% - 40px, 760px);
+            margin: 0 auto;
+            padding: 38px 0 42px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #dfe4da;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--green-dark);
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: -.03em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 11px;
+            color: white;
+            background: var(--green);
+            font-size: 16px;
+        }
+
+        .game-label {
+            padding: 7px 11px;
+            border: 1px solid #dfe4da;
+            border-radius: 999px;
+            color: #647064;
+            background: #ffffff9c;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        main { padding-top: 57px; text-align: center; }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .14em;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 6vw, 46px);
+            font-weight: 780;
+            letter-spacing: -.07em;
+            line-height: 1.25;
+        }
+
+        .subtitle {
+            margin: 15px 0 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .draw-card {
+            margin-top: 37px;
+            padding: 27px 30px 29px;
+            border: 1px solid #e8ebe4;
+            border-radius: 22px;
+            background: #ffffffc9;
+            box-shadow: 0 18px 55px #263b2410;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 720;
+        }
+
+        .count-options {
+            display: flex;
+            gap: 5px;
+            padding: 4px;
+            border-radius: 10px;
+            background: #f0f2ed;
+        }
+
+        .count-button {
+            min-width: 39px;
+            padding: 7px 9px;
+            border: 0;
+            border-radius: 7px;
+            color: #6d756c;
+            background: transparent;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .count-button[aria-pressed="true"] {
+            color: var(--green-dark);
+            background: white;
+            box-shadow: 0 1px 4px #1c32151a;
+        }
+
+        .count-button:focus-visible, .primary-button:focus-visible,
+        .copy-button:focus-visible {
+            outline: 3px solid #9dbb8b;
+            outline-offset: 3px;
+        }
+
+        .results {
+            display: grid;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .number-row {
+            display: flex;
+            min-height: 67px;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(7px, 2.2vw, 15px);
+            padding: 12px 8px;
+            border: 1px solid #edf0ea;
+            border-radius: 14px;
+            background: #fbfcf9;
+        }
+
+        .number-ball {
+            display: grid;
+            width: clamp(36px, 8vw, 47px);
+            height: clamp(36px, 8vw, 47px);
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            font-size: clamp(14px, 3.2vw, 17px);
+            font-weight: 760;
+            box-shadow: inset 0 -3px 0 #00000014, 0 2px 5px #0000000c;
+            animation: pop-in .32s both;
+        }
+
+        .number-ball:nth-child(2) { animation-delay: 35ms; }
+        .number-ball:nth-child(3) { animation-delay: 70ms; }
+        .number-ball:nth-child(4) { animation-delay: 105ms; }
+        .number-ball:nth-child(5) { animation-delay: 140ms; }
+        .number-ball:nth-child(6) { animation-delay: 175ms; }
+
+        @keyframes pop-in {
+            from { opacity: 0; transform: scale(.75); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .empty-state {
+            display: grid;
+            min-height: 93px;
+            place-items: center;
+            border: 1px dashed #dfe5da;
+            border-radius: 14px;
+            color: #929991;
+            background: #fbfcf9;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 23px;
+        }
+
+        .primary-button, .copy-button {
+            min-height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 730;
+            transition: background .16s ease, transform .16s ease;
+        }
+
+        .primary-button {
+            min-width: 190px;
+            padding: 0 24px;
+            border: 0;
+            color: white;
+            background: var(--green);
+            box-shadow: 0 5px 12px #245c3b24;
+        }
+
+        .primary-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+        .copy-button {
+            padding: 0 17px;
+            border: 1px solid #dfe5da;
+            color: #566156;
+            background: white;
+        }
+
+        .copy-button:hover:not(:disabled) { background: #f5f7f2; }
+        .copy-button:disabled { cursor: not-allowed; opacity: .48; }
+
+        .status {
+            min-height: 20px;
+            margin: 13px 0 0;
+            color: var(--green);
+            font-size: 12px;
+        }
+
+        .note {
+            margin: 24px 0 0;
+            color: #90978e;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        footer {
+            padding-top: 27px;
+            color: #a0a69e;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .page { width: min(100% - 28px, 760px); padding-top: 23px; }
+            header { padding-bottom: 20px; }
+            main { padding-top: 41px; }
+            .draw-card { margin-top: 27px; padding: 20px 14px 21px; }
+            .card-top { align-items: flex-start; }
+            .card-title { padding-top: 9px; font-size: 13px; }
+            .number-row { gap: clamp(5px, 1.8vw, 9px); padding-inline: 5px; }
+            .actions { gap: 8px; }
+            .primary-button { min-width: 0; flex: 1; padding-inline: 14px; }
+            .copy-button { padding-inline: 13px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> 오늘의 행운 번호</div>
+            <span class="game-label">LOTTO 6/45</span>
+        </header>
+
+        <main>
+            <p class="eyebrow">A LITTLE LUCK, JUST FOR YOU</p>
+            <h1>오늘의 행운을 뽑아보세요</h1>
+            <p class="subtitle">1부터 45까지, 행운의 숫자 여섯 개를 골라드려요.</p>
+
+            <section class="draw-card" aria-labelledby="card-title">
+                <div class="card-top">
+                    <h2 class="card-title" id="card-title">몇 게임을 뽑을까요?</h2>
+                    <div class="count-options" role="group" aria-label="뽑을 게임 수">
+                        <button class="count-button" type="button" data-count="1" aria-pressed="true">1게임</button>
+                        <button class="count-button" type="button" data-count="3" aria-pressed="false">3게임</button>
+                        <button class="count-button" type="button" data-count="5" aria-pressed="false">5게임</button>
+                    </div>
+                </div>
+
+                <div class="results" id="results" aria-live="polite" aria-label="추첨 결과">
+                    <div class="empty-state">버튼을 눌러 행운 번호를 확인하세요</div>
+                </div>
+
+                <div class="actions">
+                    <button class="primary-button" id="draw-button" type="button">✦ &nbsp; 행운 번호 뽑기</button>
+                    <button class="copy-button" id="copy-button" type="button" disabled>결과 복사</button>
+                </div>
+                <p class="status" id="status" role="status" aria-live="polite"></p>
+            </section>
+
+            <p class="note">번호는 무작위로 생성되며 당첨을 보장하지 않습니다.<br>가벼운 재미로 즐겨주세요.</p>
+        </main>
+
+        <footer>행운은 언제나 당신 곁에 🍀</footer>
+    </div>
+
+    <script>
+        const results = document.querySelector("#results");
+        const drawButton = document.querySelector("#draw-button");
+        const copyButton = document.querySelector("#copy-button");
+        const status = document.querySelector("#status");
+        const countButtons = document.querySelectorAll(".count-button");
+        let gameCount = 1;
+        let drawnGames = [];
+
+        function randomInteger(max) {
+            const range = 0x100000000;
+            const limit = range - (range % max);
+            const value = new Uint32Array(1);
+            do {
+                crypto.getRandomValues(value);
+            } while (value[0] >= limit);
+            return value[0] % max;
+        }
+
+        function drawNumbers() {
+            const numbers = Array.from({ length: 45 }, (_, index) => index + 1);
+            for (let index = 0; index < 6; index += 1) {
+                const swapIndex = index + randomInteger(numbers.length - index);
+                [numbers[index], numbers[swapIndex]] = [numbers[swapIndex], numbers[index]];
+            }
+            return numbers.slice(0, 6).sort((a, b) => a - b);
+        }
+
+        function ballColor(number) {
+            if (number <= 10) return "#f3bd38";
+            if (number <= 20) return "#548bd4";
+            if (number <= 30) return "#e66c58";
+            if (number <= 40) return "#92999a";
+            return "#69a957";
+        }
+
+        function renderGames() {
+            results.replaceChildren();
+            drawnGames.forEach((numbers, gameIndex) => {
+                const row = document.createElement("div");
+                row.className = "number-row";
+                row.setAttribute("aria-label", `${gameIndex + 1}게임: ${numbers.join(", ")}`);
+
+                numbers.forEach((number) => {
+                    const ball = document.createElement("span");
+                    ball.className = "number-ball";
+                    ball.textContent = number;
+                    ball.style.backgroundColor = ballColor(number);
+                    ball.setAttribute("aria-hidden", "true");
+                    row.append(ball);
+                });
+                results.append(row);
+            });
+        }
+
+        countButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                gameCount = Number(button.dataset.count);
+                countButtons.forEach((option) => {
+                    option.setAttribute("aria-pressed", String(option === button));
+                });
+            });
+        });
+
+        drawButton.addEventListener("click", () => {
+            if (!globalThis.crypto?.getRandomValues) {
+                status.textContent = "이 브라우저에서는 안전한 번호 추첨을 지원하지 않습니다.";
+                return;
+            }
+
+            drawnGames = Array.from({ length: gameCount }, drawNumbers);
+            renderGames();
+            copyButton.disabled = false;
+            status.textContent = `${gameCount}게임의 행운 번호를 뽑았어요!`;
+        });
+
+        copyButton.addEventListener("click", async () => {
+            const text = drawnGames.map((numbers, index) =>
+                `${index + 1}게임: ${numbers.join(", ")}`
+            ).join("\n");
+
+            try {
+                await navigator.clipboard.writeText(text);
+                status.textContent = "번호를 클립보드에 복사했어요.";
+            } catch {
+                status.textContent = "복사하지 못했어요. 브라우저의 클립보드 권한을 확인해 주세요.";
+            }
+        });
+    </script>
+</body>
+</html>
